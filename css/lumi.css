@@ -38,7 +38,10 @@ body {
 
 .lumi-content {
     text-shadow: 0 0 10px #86abf550;
-    animation: jitter 6s infinite;
+}
+
+.lumi-content.flicker {
+    animation: jitter 120ms steps(1, end);
 }
 
 .lumi-logo {
@@ -70,55 +73,61 @@ body {
 
 .lumi-loader span {
     display: inline-block;
-    animation: twinkle 1.8s infinite;
+    animation: twinkle 1.2s steps(1, end) infinite;
 }
 
 .lumi-loader span:nth-child(2) {
-    animation-delay: 0.2s;
+    animation-delay: 0.15s;
 }
 
 .lumi-loader span:nth-child(3) {
-    animation-delay: 0.4s;
+    animation-delay: 0.3s;
 }
 
 @keyframes twinkle {
     0%, 100% {
         opacity: 0.2;
-        transform: scale(0.75);
     }
 
-    40% {
+    25% {
         opacity: 1;
-        transform: scale(1.1);
     }
 
-    70% {
-        opacity: 0.3;
-        transform: scale(0.85);
+    50% {
+        opacity: 0.2;
     }
 }
 
 @keyframes jitter {
-    0%, 92%, 96%, 100% {
-        transform: translateX(0);
-    }
-
-    93% {
+    0% {
         transform: translateX(-2px);
-        text-shadow: 2px 0 #4169a9, -2px 0 #86abf580;
+        opacity: 0.7;
+        text-shadow: 3px 0 #4169a9;
     }
 
-    94% {
+    25% {
         transform: translateX(2px);
+        opacity: 1;
     }
 
-    95% {
+    50% {
         transform: translateX(-1px);
+        opacity: 0.85;
+        text-shadow: -2px 0 #86abf580;
+    }
+
+    75% {
+        transform: translateX(1px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(0);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .lumi-content,
+    .lumi-content.flicker,
     .lumi-loader span {
         animation: none;
     }
