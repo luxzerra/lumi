@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap');
 
 :root {
@@ -22,7 +23,6 @@ body {
     color: var(--blue);
     font-family: 'Pixelify Sans', monospace;
     text-align: center;
-    text-shadow: 0 0 12px #86abf540;
 }
 
 .lumi-wip::after {
@@ -34,6 +34,11 @@ body {
         transparent 0 2px,
         #0003 2px 3px
     );
+}
+
+.lumi-content {
+    text-shadow: 0 0 10px #86abf550;
+    animation: jitter 6s infinite;
 }
 
 .lumi-logo {
@@ -49,36 +54,72 @@ body {
 }
 
 .lumi-status {
-    margin-top: 40px;
+    margin: 40px 0 0;
     font-size: 16px;
     letter-spacing: 1px;
 }
 
 .lumi-loader {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    width: 20px;
-    height: 20px;
-    border: 2px solid #86abf52b;
-    border-top-color: var(--blue);
-    border-radius: 50%;
-    animation: spin 1s steps(12) infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 20px;
 }
 
-@keyframes spin {
-    from {
-        transform: translateX(-50%) rotate(0deg);
+.lumi-loader span {
+    display: inline-block;
+    animation: twinkle 1.8s infinite;
+}
+
+.lumi-loader span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.lumi-loader span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.75);
     }
 
-    to {
-        transform: translateX(-50%) rotate(360deg);
+    40% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    70% {
+        opacity: 0.3;
+        transform: scale(0.85);
+    }
+}
+
+@keyframes jitter {
+    0%, 92%, 96%, 100% {
+        transform: translateX(0);
+    }
+
+    93% {
+        transform: translateX(-2px);
+        text-shadow: 2px 0 #4169a9, -2px 0 #86abf580;
+    }
+
+    94% {
+        transform: translateX(2px);
+    }
+
+    95% {
+        transform: translateX(-1px);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .lumi-loader {
+    .lumi-content,
+    .lumi-loader span {
         animation: none;
-        transform: translateX(-50%);
     }
 }
