@@ -1,0 +1,82 @@
+:root {
+  --lumi-midnight: #0d1428;
+  --lumi-dreamscape: #20375d;
+  --lumi-blue: #86abf5;
+  --lumi-text: #e6edfc;
+  --lumi-muted: #bcd2f4;
+}
+
+.lumi-wip {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 72px 24px;
+  overflow: hidden;
+  text-align: center;
+  color: var(--lumi-text);
+  font-family: Nunito, system-ui, sans-serif;
+  background: radial-gradient(ellipse at 50% 35%, #304b79 0%, transparent 65%), linear-gradient(145deg, var(--lumi-dreamscape), var(--lumi-midnight));
+}
+
+.lumi-content {
+  width: min(100%, 520px);
+}
+
+.lumi-logo {
+  margin: 0;
+  color: var(--lumi-text);
+  font-size: clamp(64px, 14vw, 112px);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1.1;
+}
+
+.lumi-logo span {
+  color: var(--lumi-blue);
+}
+
+.lumi-slogan {
+  margin: 12px 0 40px;
+  color: var(--lumi-muted);
+  font-size: 15px;
+}
+
+.lumi-status {
+  margin: 0;
+  color: var(--lumi-muted);
+  font: 11px/1.6 ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+
+.lumi-loader {
+  position: absolute;
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid #bcd2f433;
+  border-top-color: var(--lumi-blue);
+  border-radius: 50%;
+  animation: lumi-spin 1s linear infinite;
+}
+
+@keyframes lumi-spin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumi-loader {
+    animation: none;
+    transform: translateX(-50%);
+  }
+}
+
